@@ -10,10 +10,25 @@ These are the two destinations on the home page. Change the matching `href` valu
 
 | Button | Opens | Target |
 | --- | --- | --- |
-| SLOC | Public GitHub repo, new tab | `https://github.com/itscarlosfaria/ProjectSLOC` |
+| SLOC | This site, same tab | `sloc/` |
 | Demo | This site | `demo/` |
 
-Project SLOC is an emergency map board served by a Python server, so it cannot run on GitHub Pages. The SLOC button opens the public GitHub repository in a new tab, which is where Project SLOC can be viewed right now.
+The SLOC button opens the static Project SLOC board at `sloc/`. The Demo button is unchanged.
+
+## `sloc/` is a browser-only copy
+
+`sloc/` is a copy of the front end from [itscarlosfaria/ProjectSLOC](https://github.com/itscarlosfaria/ProjectSLOC) on `main` (`Project SLOC/index.html`, `app.js`, `styles.css`, and `data/state.json`). The Python server is not included. GitHub Pages cannot run it, so `sloc/board.js` keeps the board in the browser:
+
+- The starting board loads from `sloc/data/state.json`.
+- Dispatch, unit movement, arrival, light timers, and the last 80 history entries run in the page.
+- The board is saved in `localStorage` on this device. Settings has **Reset the board**.
+- ZIP search calls the US Census TIGERweb service from the browser. If that request is blocked, the map note says so.
+
+This copy is a demo. Each visitor's board stays in that browser. It is not shared, and it is not the live Project SLOC server.
+
+On a narrow screen the side menu starts closed so the map stays visible. Closing Browse keeps the map on screen. Selecting a unit opens a panel along the bottom so the map can still be tapped.
+
+Do not edit ProjectSLOC from this repository. To refresh the starting files, copy them again from `Project SLOC/` and keep the browser board in `sloc/board.js`.
 
 ## `demo/` is a copy
 
@@ -45,12 +60,11 @@ Do not edit the files under `demo/` by hand. Change the demo in `app.demo`, then
 
 ## Custom domain
 
-The custom domain is `communionindustries.com`. This repository does not include a `CNAME` file. GitHub adds that file when the domain is saved in Pages settings.
+The custom domain is `communionindustries.com`. This repository includes a `CNAME` file with that domain. Leave that file in place.
 
 1. In **Settings → Pages**, enter `communionindustries.com` under **Custom domain** and save.
-2. GitHub will add a `CNAME` file with that domain. Leave that file in place.
-3. At the DNS provider, point `communionindustries.com` at GitHub Pages (an apex `A`/`ALIAS` record, or a `www` `CNAME` to `itscarlosfaria.github.io`).
-4. After DNS checks succeed, turn on **Enforce HTTPS**.
+2. At the DNS provider, point `communionindustries.com` at GitHub Pages (an apex `A`/`ALIAS` record, or a `www` `CNAME` to `itscarlosfaria.github.io`).
+3. After DNS checks succeed, turn on **Enforce HTTPS**.
 
 Until the custom domain is added, use the `github.io` URL above.
 
@@ -60,4 +74,4 @@ Until the custom domain is added, use the `github.io` URL above.
 python3 -m http.server 8080
 ```
 
-Then open `http://127.0.0.1:8080/`.
+Then open `http://127.0.0.1:8080/`. The SLOC board is at `http://127.0.0.1:8080/sloc/`.
