@@ -2,18 +2,18 @@
 
 Static home page for SLOC. It is plain HTML and CSS, with `index.html` at the repository root so GitHub Pages can deploy from the `main` branch root.
 
-The page works at `https://itscarlosfaria.github.io/website/` and at a custom domain root because asset paths are relative.
+The page works at `https://itscarlosfaria.github.io/website/` and at `https://communionindustries.com/` because asset paths are relative.
 
 ## Link targets
 
 These are the two destinations on the home page. Change the matching `href` values in `index.html` if they move.
 
-| Card | Opens | Target |
+| Button | Opens | Target |
 | --- | --- | --- |
-| iPhone driver demo | This site | `demo/` |
-| Project SLOC | Public GitHub repo | `https://github.com/itscarlosfaria/ProjectSLOC` |
+| SLOC | Public GitHub repo, new tab | `https://github.com/itscarlosfaria/ProjectSLOC` |
+| Demo | This site | `demo/` |
 
-Project SLOC is an emergency map board served by a Python server, so it cannot run on GitHub Pages. The card link is labeled so visitors know it opens GitHub.
+Project SLOC is an emergency map board served by a Python server, so it cannot run on GitHub Pages. The SLOC button opens the public GitHub repository in a new tab, which is where Project SLOC can be viewed right now.
 
 ## `demo/` is a copy
 
@@ -45,16 +45,14 @@ Do not edit the files under `demo/` by hand. Change the demo in `app.demo`, then
 
 ## Custom domain
 
-The domain name is not set yet, and this repository does not include a `CNAME` file.
+The custom domain is `communionindustries.com`. This repository does not include a `CNAME` file. GitHub adds that file when the domain is saved in Pages settings.
 
-When the domain is known:
-
-1. In **Settings → Pages**, enter the domain under **Custom domain** and save.
+1. In **Settings → Pages**, enter `communionindustries.com` under **Custom domain** and save.
 2. GitHub will add a `CNAME` file with that domain. Leave that file in place.
-3. At the DNS provider, point the domain at GitHub Pages (an apex `A`/`ALIAS` record, or a `www` `CNAME` to `itscarlosfaria.github.io`).
+3. At the DNS provider, point `communionindustries.com` at GitHub Pages (an apex `A`/`ALIAS` record, or a `www` `CNAME` to `itscarlosfaria.github.io`).
 4. After DNS checks succeed, turn on **Enforce HTTPS**.
 
-Until a custom domain is added, use the `github.io` URL above.
+Until the custom domain is added, use the `github.io` URL above.
 
 ## Preview locally
 

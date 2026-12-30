@@ -15,52 +15,31 @@
   <body>
     <!--
       Link targets — change these two hrefs if the destinations move.
-      Demo:          demo/
-      Project SLOC:  https://github.com/itscarlosfaria/ProjectSLOC
+      SLOC button:  https://github.com/itscarlosfaria/ProjectSLOC
+      Demo button:  demo/
     -->
-    <a class="skip-link" href="#projects">Skip to projects</a>
+    <a class="skip-link" href="#intro">Skip to intro</a>
 
     <header class="site-header">
       <p class="brand">SLOC</p>
+      <nav class="site-nav" aria-label="Site">
+        <a
+          class="nav-btn"
+          href="https://github.com/itscarlosfaria/ProjectSLOC"
+          target="_blank"
+          rel="noopener noreferrer"
+          >SLOC</a
+        >
+        <a class="nav-btn nav-btn-demo" href="demo/">Demo</a>
+      </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <h1>Know an emergency vehicle is coming</h1>
-        <p class="intro">
-          SLOC is a project to help drivers know an emergency vehicle is coming
-          so they can clear the way.
-        </p>
-      </section>
-
-      <section class="projects" id="projects" aria-label="Projects">
-        <article class="card">
-          <p class="card-kicker">iPhone demo</p>
-          <h2>Driver demo</h2>
-          <p>
-            A simulated turn-by-turn drive in Placentia. The driver stays on a
-            blue dot, with a red 500-yard circle around it. When Medic 3 enters
-            that circle, the ambulance is identified in red.
-          </p>
-          <a class="card-link" href="demo/">Open the iPhone driver demo</a>
-        </article>
-
-        <article class="card">
-          <p class="card-kicker">GitHub</p>
-          <h2>Project SLOC</h2>
-          <p>
-            An emergency map board for units, destinations, dispatch, and
-            history. The live app runs on a Python server, so this card opens
-            the public GitHub repository.
-          </p>
-          <a
-            class="card-link"
-            href="https://github.com/itscarlosfaria/ProjectSLOC"
-            rel="noopener noreferrer"
-            >View Project SLOC on GitHub</a
-          >
-        </article>
-      </section>
+    <main id="intro">
+      <h1>Know an emergency vehicle is coming.</h1>
+      <p class="intro">
+        SLOC is a project to help drivers know an emergency vehicle is coming
+        so they can clear the way.
+      </p>
     </main>
   </body>
 </html>
