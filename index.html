@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="SLOC helps drivers know an emergency vehicle is coming so they can clear the way."
+    />
+    <title>SLOC</title>
+    <link rel="icon" href="demo/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="demo/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!--
+      Link targets — change these two hrefs if the destinations move.
+      Demo:          demo/
+      Project SLOC:  https://github.com/itscarlosfaria/ProjectSLOC
+    -->
+    <a class="skip-link" href="#projects">Skip to projects</a>
+
+    <header class="site-header">
+      <p class="brand">SLOC</p>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Know an emergency vehicle is coming</h1>
+        <p class="intro">
+          SLOC is a project to help drivers know an emergency vehicle is coming
+          so they can clear the way.
+        </p>
+      </section>
+
+      <section class="projects" id="projects" aria-label="Projects">
+        <article class="card">
+          <p class="card-kicker">iPhone demo</p>
+          <h2>Driver demo</h2>
+          <p>
+            A simulated turn-by-turn drive in Placentia. The driver stays on a
+            blue dot, with a red 500-yard circle around it. When Medic 3 enters
+            that circle, the ambulance is identified in red.
+          </p>
+          <a class="card-link" href="demo/">Open the iPhone driver demo</a>
+        </article>
+
+        <article class="card">
+          <p class="card-kicker">GitHub</p>
+          <h2>Project SLOC</h2>
+          <p>
+            An emergency map board for units, destinations, dispatch, and
+            history. The live app runs on a Python server, so this card opens
+            the public GitHub repository.
+          </p>
+          <a
+            class="card-link"
+            href="https://github.com/itscarlosfaria/ProjectSLOC"
+            rel="noopener noreferrer"
+            >View Project SLOC on GitHub</a
+          >
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
