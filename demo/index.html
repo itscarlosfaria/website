@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SLOC" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta
+      name="description"
+      content="iPhone demo: turn-by-turn directions, with nearby emergency vehicles identified on the map."
+    />
+    <title>SLOC</title>
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div id="map" role="application" aria-label="Navigation map"></div>
+
+      <header class="nav-banner" id="nav-banner" hidden>
+        <div class="maneuver-icon" id="maneuver-icon" aria-hidden="true"></div>
+        <div class="maneuver-copy">
+          <p class="maneuver-distance" id="maneuver-distance">0 ft</p>
+          <p class="maneuver-text" id="maneuver-text">Start driving</p>
+        </div>
+      </header>
+
+      <aside class="alert-banner" id="alert-banner" hidden>
+        <p class="alert-kicker">Emergency vehicle nearby</p>
+        <p class="alert-title" id="alert-title">Medic 3</p>
+        <p class="alert-meta" id="alert-meta">Placentia Fire · Ambulance</p>
+        <p class="alert-distance" id="alert-distance">500 yards</p>
+        <p class="alert-action">Clear the way</p>
+      </aside>
+
+      <button type="button" class="recenter" id="recenter" hidden aria-label="Recenter map">
+        <span></span>
+      </button>
+
+      <section class="trip-sheet" id="trip-sheet" hidden>
+        <div class="trip-handle" aria-hidden="true"></div>
+        <div class="trip-row">
+          <div>
+            <p class="trip-eta" id="trip-eta">4 min</p>
+            <p class="trip-sub" id="trip-sub">0.8 mi · Avenida del Sol</p>
+          </div>
+          <button type="button" class="end-btn" id="end-btn">End</button>
+        </div>
+        <p class="sample-note">Sample drive · simulated vehicle locations</p>
+      </section>
+
+      <section class="start-sheet" id="start-sheet">
+        <div class="trip-handle" aria-hidden="true"></div>
+        <p class="start-kicker">SLOC driver demo</p>
+        <h1>Directions, then a nearby EMS alert</h1>
+        <p class="start-copy">
+          You stay on the blue location dot, with a red 500-yard circle around
+          you. Follow the shorter route through Placentia. When Medic 3 enters
+          that circle, the ambulance is identified and shown in red.
+        </p>
+        <ul class="legend">
+          <li><span class="dot blue"></span> You</li>
+          <li><span class="dot red"></span> Emergency vehicle within 500 yards</li>
+        </ul>
+        <button type="button" class="start-btn" id="start-btn">Start demo</button>
+        <p class="sample-note">Add to Home Screen for a full-screen iPhone view.</p>
+      </section>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="routes.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
